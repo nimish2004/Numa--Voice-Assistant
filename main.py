@@ -36,6 +36,7 @@ from llm_brain       import get_intent_llm
 from actions         import handle_intent
 from tts             import speak
 from actions.app_scanner import start_background_scan
+from plugins         import load_plugins, PluginContext
 
 logger = logging.getLogger(__name__)
 
@@ -153,7 +154,16 @@ def main():
         # Onboarding relaunches main.py itself on finish — just exit here
         sys.exit(app.exec())
 
-    # Normal launch — start engine + tray
+    # Normal launch — load plugins, start engine + tray
+    context = PluginContext(
+        speak=speak,
+        state=state,
+        handle_intent=handle_intent,
+        logger=logging.getLogger("plugins"),
+        settings=settings,
+    )
+    load_plugins(context)
+
     _start_engine()
     start_background_scan()
     logger.info("Engine started.")

@@ -150,6 +150,11 @@ def handle_intent(data: dict):
 
     action = INTENT_MAP.get(intent)
 
+    # Check plugins if not found in built-in map
+    if not action:
+        from plugins import plugin_manager
+        action = plugin_manager.intent_map.get(intent)
+
     if action:
         try:
             action(data)

@@ -163,6 +163,12 @@ def _ask_rules(text: str) -> dict | None:
     result = rule_based_intent(text)
 
     if result is None or result == "unknown":
+        # Try plugin rules (Phase 1 extension)
+        from plugins import plugin_manager
+        plugin_result = plugin_manager.get_intent(text)
+        if plugin_result:
+            print(f"[Numa] Plugin rules handled: {plugin_result.get('intent')} (no API call)")
+            return plugin_result
         return None     # escalate to Gemini
 
     # Already a full dict (parameterised intent with extracted values)
@@ -176,6 +182,18 @@ def _ask_rules(text: str) -> dict | None:
 
 
 # ── Layer 2: Gemini LLM (only for unknown/complex) ───────────────────────────
+
+def _build_system_prompt() -> str:
+    """
+    Build the system prompt for Gemini, appending plugin LLM hints.
+    """
+    from plugins import plugin_manager
+    hints = plugin_manager.llm_hints
+    if not hints:
+        return _SYSTEM_PROMPT
+    plugin_section = "\nPLUGIN INTENTS:\n" + "\n".join(hints)
+    return _SYSTEM_PROMPT + plugin_section
+
 
 def _ask_gemini(text: str) -> dict | None:
     """
@@ -205,7 +223,7 @@ def _ask_gemini(text: str) -> dict | None:
             model    = _cfg("llm_model"),
             contents = messages,
             config   = types.GenerateContentConfig(
-                system_instruction = _SYSTEM_PROMPT,
+                system_instruction = _build_system_prompt(),
                 temperature        = _cfg("llm_temperature"),
                 response_mime_type = "application/json",
             ),
