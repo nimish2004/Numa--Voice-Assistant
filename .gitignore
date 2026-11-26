@@ -13,22 +13,19 @@ venv/
 # Environment
 .env
 
-# Audio files
-*.wav
+# Runtime-generated temporary audio
 command.wav
 
-# Configuration & data
+# Configuration & runtime data
 calibration.json
 memory.json
 numa_settings.json
+app_cache.json
+*.tmp
 
 # Logs
 *.log
-
-# Models
-assets/models/
-assests/models/
-*.onnx
+logs/
 
 # IDE
 .vscode/

@@ -87,7 +87,7 @@ echo.
 REM ── STEP 6: Download wake word models ────────────────────────────────────
 echo  [6/7] Installing wake word models...
 set MODEL_DEST=.venv\Lib\site-packages\openwakeword\resources\models
-set BUNDLED=assests\models\alexa_v0.1.onnx
+set BUNDLED=assets\models\alexa_v0.1.onnx
 
 if not exist "%MODEL_DEST%" mkdir "%MODEL_DEST%"
 

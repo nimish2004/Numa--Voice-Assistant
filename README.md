@@ -31,7 +31,7 @@ Runs completely on your local machine.
 
 The system is built using a clean modular pipeline:
 
-wakeword.py → speech.py → brain.py → actions.py
+wakeword.py → speech.py → brain.py → actions/
 ↑ ↓
 main.py (orchestrator)
 
@@ -42,7 +42,7 @@ main.py (orchestrator)
 | wakeword.py | Detects the wake word ("Alexa") |
 | speech.py   | Records audio & converts speech to text |
 | brain.py    | Converts text into intent |
-| actions.py  | Executes real system actions |
+| actions/    | Executes real system actions (apps, media, system, web, productivity) |
 | main.py     | Connects everything |
 
 ---
@@ -76,14 +76,15 @@ Say:
 
 🪟 Auto Start with Windows
 
-Create a file:
+Use the included launcher script:
 ```bash
-start_assistant.bat
+start.bat
 ```
 
 Content:
 ```bash
 @echo off
+cd /d D:\projects\voice
 py -3.10 main.py
 pause
 ```
